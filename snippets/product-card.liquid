@@ -1,0 +1,87 @@
+{% comment %}
+  Renders a premium product card.
+  Usage: {% render 'product-card', product: product %}
+{% endcomment %}
+
+<article class="product-card" aria-label="{{ product.title }}">
+  <a href="{{ product.url }}" class="product-card__image-wrap" tabindex="-1" aria-hidden="true">
+
+    <!-- Primary image -->
+    {% if product.featured_image %}
+      <img
+        class="product-card__image product-card__image--primary"
+        src="{{ product.featured_image | image_url: width: 800 }}"
+        srcset="
+          {{ product.featured_image | image_url: width: 400 }} 400w,
+          {{ product.featured_image | image_url: width: 600 }} 600w,
+          {{ product.featured_image | image_url: width: 800 }} 800w
+        "
+        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+        alt="{{ product.featured_image.alt | escape | default: product.title }}"
+        width="800"
+        height="1067"
+        loading="lazy"
+      >
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__image product-card__image--primary placeholder-svg' }}
+    {% endif %}
+
+    <!-- Hover image -->
+    {% if product.images[1] %}
+      <img
+        class="product-card__image product-card__image--secondary"
+        src="{{ product.images[1] | image_url: width: 800 }}"
+        alt="{{ product.images[1].alt | escape | default: product.title }}"
+        width="800"
+        height="1067"
+        loading="lazy"
+        aria-hidden="true"
+      >
+    {% endif %}
+
+    <!-- Badge -->
+    {% if product.tags contains 'new' %}
+      <span class="product-card__badge">New</span>
+    {% elsif product.compare_at_price_max > product.price %}
+      <span class="product-card__badge">Sale</span>
+    {% endif %}
+
+    <!-- Quick add -->
+    {% if product.variants.size == 1 and product.available %}
+      <button
+        class="product-card__quick-add js-quick-add"
+        data-variant="{{ product.variants.first.id }}"
+        aria-label="Add {{ product.title | escape }} to cart"
+        onclick="event.preventDefault(); event.stopPropagation();"
+      >
+        Add to cart
+      </button>
+    {% else %}
+      <span class="product-card__quick-add">Select options</span>
+    {% endif %}
+
+  </a>
+
+  <!-- Card info -->
+  <div class="product-card__info">
+    {% if product.collections.first %}
+      <span class="product-card__collection">{{ product.collections.first.title }}</span>
+    {% endif %}
+
+    <a class="product-card__name" href="{{ product.url }}">{{ product.title }}</a>
+
+    {% if product.metafields.custom.short_description %}
+      <p class="product-card__tagline">{{ product.metafields.custom.short_description }}</p>
+    {% endif %}
+  </div>
+
+  <div class="product-card__footer">
+    <span class="product-card__price">
+      {% if product.compare_at_price_max > product.price %}
+        <del style="color:var(--clr-muted);margin-right:var(--sp-2);">{{ product.compare_at_price | money }}</del>
+      {% endif %}
+      {{ product.price | money }}
+    </span>
+    <a class="product-card__cta" href="{{ product.url }}" aria-label="View {{ product.title }}">View</a>
+  </div>
+</article>

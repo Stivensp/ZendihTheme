@@ -1,0 +1,25 @@
+{% comment %}
+  Placeholder product card for empty collection state.
+  Usage: {% render 'product-card-placeholder', index: i %}
+{% endcomment %}
+
+{% assign placeholder_names = 'The Luminal Serum,The Clarity Oil,The Restore Balm,The Refine Mask,The Hydra Essence,The Eye Ritual' | split: ',' %}
+{% assign placeholder_taglines = 'Restructures luminosity at a cellular level,Pure botanical clarity for sensitive skin,Deep restoration while you sleep,Refines and purifies with precision,Essential hydration without weight,Visible lift and renewal from day one' | split: ',' %}
+{% assign adjusted_index = index | minus: 1 %}
+
+<article class="product-card" aria-label="{{ placeholder_names[adjusted_index] }}">
+  <div class="product-card__image-wrap">
+    {{ 'product-' | append: index | placeholder_svg_tag: 'product-card__image product-card__image--primary placeholder-svg' }}
+  </div>
+
+  <div class="product-card__info">
+    <span class="product-card__collection">Skincare</span>
+    <span class="product-card__name">{{ placeholder_names[adjusted_index] }}</span>
+    <p class="product-card__tagline">{{ placeholder_taglines[adjusted_index] }}</p>
+  </div>
+
+  <div class="product-card__footer">
+    <span class="product-card__price">${{ index | times: 45 | plus: 85 }}.00</span>
+    <span class="product-card__cta">View</span>
+  </div>
+</article>

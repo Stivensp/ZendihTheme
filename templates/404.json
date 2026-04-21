@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "404-main": {
+      "type": "404",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": ["404-main", "footer"]
+}

@@ -1,0 +1,123 @@
+{% assign collection = collections[section.settings.collection] %}
+
+<section class="section {% if section.settings.background == 'cream' %}section--cream{% endif %}">
+  <div class="container container--wide">
+
+    <!-- Section header -->
+    <div class="section__header {% if section.settings.header_centered %}text-center{% endif %}" data-reveal>
+      {% if section.settings.label != blank %}
+        <span class="section__label">{{ section.settings.label }}</span>
+      {% endif %}
+      <h2 class="section__title">{{ section.settings.title }}</h2>
+      {% if section.settings.description != blank %}
+        <p class="section__body {% if section.settings.header_centered %}text-center{% endif %}
+          {% if section.settings.header_centered %}margin-inline: auto{% endif %}">
+          {{ section.settings.description }}
+        </p>
+      {% endif %}
+    </div>
+
+    <!-- Product grid -->
+    <div class="product-grid">
+      {% if collection != blank %}
+        {% assign products = collection.products | limit: section.settings.products_count %}
+        {% for product in products %}
+          {% assign delay = forloop.index0 | modulo: 3 %}
+          <div data-reveal data-reveal-delay="{{ delay | plus: 1 }}">
+            {% render 'product-card', product: product %}
+          </div>
+        {% endfor %}
+      {% else %}
+        {% for i in (1..section.settings.products_count) %}
+          {% assign delay = forloop.index0 | modulo: 3 %}
+          <div data-reveal data-reveal-delay="{{ delay | plus: 1 }}">
+            {% render 'product-card-placeholder', index: i %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!-- View all -->
+    {% if section.settings.show_view_all %}
+      <div class="text-center" style="margin-top:clamp(3rem,5vw,5rem);" data-reveal>
+        <a href="{{ collection.url | default: '/collections/all' }}" class="btn btn--outline btn--lg">
+          {{ section.settings.view_all_label }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "The Collection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Precision formulas"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "header_centered",
+      "label": "Center section header",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_count",
+      "label": "Number of products",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "cream", "label": "Cream" }
+      ],
+      "default": "white"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show view all button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all button label",
+      "default": "View the full collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

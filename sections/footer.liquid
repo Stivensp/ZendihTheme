@@ -1,0 +1,139 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container container--wide">
+
+    <!-- Top grid -->
+    <div class="footer__top">
+
+      <!-- Brand column -->
+      <div>
+        <p class="footer__brand-name">{{ shop.name | upcase }}</p>
+        <p class="footer__brand-tagline">{{ section.settings.tagline }}</p>
+      </div>
+
+      <!-- Column 1 -->
+      <div>
+        <h3 class="footer__col-title">{{ section.settings.col1_title }}</h3>
+        <ul class="footer__links">
+          {% for link in linklists[section.settings.col1_menu].links %}
+            <li><a class="footer__link" href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Column 2 -->
+      <div>
+        <h3 class="footer__col-title">{{ section.settings.col2_title }}</h3>
+        <ul class="footer__links">
+          {% for link in linklists[section.settings.col2_menu].links %}
+            <li><a class="footer__link" href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div>
+        <h3 class="footer__col-title">{{ section.settings.col3_title }}</h3>
+        <ul class="footer__links">
+          {% if section.settings.instagram != blank %}
+            <li><a class="footer__link" href="{{ section.settings.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+          {% endif %}
+          {% if section.settings.tiktok != blank %}
+            <li><a class="footer__link" href="{{ section.settings.tiktok }}" target="_blank" rel="noopener">TikTok</a></li>
+          {% endif %}
+          {% if section.settings.pinterest != blank %}
+            <li><a class="footer__link" href="{{ section.settings.pinterest }}" target="_blank" rel="noopener">Pinterest</a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
+      </p>
+
+      <ul class="footer__legal">
+        {% for link in linklists[section.settings.legal_menu].links %}
+          <li><a class="footer__legal-link" href="{{ link.url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Brand tagline",
+      "default": "Precision formulas for those who understand that care is not a habit — it is a practice. Founded on obsessive refinement."
+    },
+    {
+      "type": "header",
+      "content": "Navigation columns"
+    },
+    {
+      "type": "text",
+      "id": "col1_title",
+      "label": "Column 1 title",
+      "default": "Collections"
+    },
+    {
+      "type": "link_list",
+      "id": "col1_menu",
+      "label": "Column 1 menu",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "col2_title",
+      "label": "Column 2 title",
+      "default": "Information"
+    },
+    {
+      "type": "link_list",
+      "id": "col2_menu",
+      "label": "Column 2 menu",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "col3_title",
+      "label": "Column 3 title",
+      "default": "Follow"
+    },
+    {
+      "type": "header",
+      "content": "Social"
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "url",
+      "id": "pinterest",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

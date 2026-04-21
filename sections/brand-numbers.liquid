@@ -1,0 +1,64 @@
+<div class="brand-numbers">
+  {% for block in section.blocks %}
+    <div class="brand-number" data-reveal data-reveal-delay="{{ forloop.index }}" {{ block.shopify_attributes }}>
+      <div class="brand-number__value">{{ block.settings.value }}</div>
+      <div class="brand-number__label">{{ block.settings.label }}</div>
+    </div>
+  {% else %}
+    <div class="brand-number" data-reveal>
+      <div class="brand-number__value">97%</div>
+      <div class="brand-number__label">Efficacy reported</div>
+    </div>
+    <div class="brand-number" data-reveal data-reveal-delay="2">
+      <div class="brand-number__value">0</div>
+      <div class="brand-number__label">Synthetic fillers</div>
+    </div>
+    <div class="brand-number" data-reveal data-reveal-delay="3">
+      <div class="brand-number__value">28</div>
+      <div class="brand-number__label">Active botanicals</div>
+    </div>
+    <div class="brand-number" data-reveal data-reveal-delay="4">
+      <div class="brand-number__value">3</div>
+      <div class="brand-number__label">Years of formulation</div>
+    </div>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Brand Numbers",
+  "tag": "div",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "number",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "97%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Efficacy reported"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Numbers",
+      "blocks": [
+        { "type": "number", "settings": { "value": "97%", "label": "Efficacy reported" } },
+        { "type": "number", "settings": { "value": "0", "label": "Synthetic fillers" } },
+        { "type": "number", "settings": { "value": "28", "label": "Active botanicals" } },
+        { "type": "number", "settings": { "value": "3", "label": "Years of formulation" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

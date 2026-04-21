@@ -1,0 +1,265 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign product_form_id = 'product-form-' | append: product.id %}
+
+<div class="product-layout container container--wide" data-variant-id="{{ current_variant.id }}">
+
+  <!-- Gallery -->
+  <div class="product-gallery">
+    <div class="product-gallery__main">
+      {% if product.featured_image %}
+        <img
+          id="product-main-image"
+          src="{{ product.featured_image | image_url: width: 1200 }}"
+          srcset="
+            {{ product.featured_image | image_url: width: 600 }} 600w,
+            {{ product.featured_image | image_url: width: 900 }} 900w,
+            {{ product.featured_image | image_url: width: 1200 }} 1200w
+          "
+          sizes="(max-width: 1024px) 100vw, 55vw"
+          alt="{{ product.featured_image.alt | escape | default: product.title }}"
+          width="1200"
+          height="1500"
+          loading="eager"
+          fetchpriority="high"
+          style="transition: opacity 0.3s ease;"
+        >
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+    </div>
+
+    {% if product.images.size > 1 %}
+      <div class="product-gallery__thumbs">
+        {% for image in product.images limit: 6 %}
+          <button
+            class="product-gallery__thumb {% if forloop.first %}is-active{% endif %}"
+            data-src="{{ image | image_url: width: 1200 }}"
+            data-alt="{{ image.alt | escape }}"
+            aria-label="View image {{ forloop.index }}"
+          >
+            <img
+              src="{{ image | image_url: width: 150 }}"
+              alt="{{ image.alt | escape }}"
+              width="72"
+              height="72"
+              loading="lazy"
+            >
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Product info -->
+  <div class="product-info">
+
+    {% if product.collections.first %}
+      <a class="product-info__collection" href="{{ product.collections.first.url }}">
+        {{ product.collections.first.title }}
+      </a>
+    {% endif %}
+
+    <h1 class="product-info__title">{{ product.title }}</h1>
+
+    {% if product.metafields.custom.descriptor %}
+      <p class="product-info__descriptor">{{ product.metafields.custom.descriptor }}</p>
+    {% endif %}
+
+    <div class="product-info__price">
+      {% if current_variant.compare_at_price > current_variant.price %}
+        <span class="price-amount">{{ current_variant.price | money }}</span>
+        <span class="product-info__price--compare">{{ current_variant.compare_at_price | money }}</span>
+      {% else %}
+        <span class="price-amount">{{ current_variant.price | money }}</span>
+      {% endif %}
+    </div>
+
+    {% if product.description != blank %}
+      <div class="product-info__narrative">{{ product.description | split: '<!-- more -->' | first }}</div>
+    {% endif %}
+
+    <!-- Product form -->
+    {% form 'product', product, id: product_form_id, novalidate: 'novalidate' %}
+      <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+      <!-- Variants -->
+      {% unless product.has_only_default_variant %}
+        {% for option in product.options_with_values %}
+          <div class="product-variants" style="margin-bottom:var(--sp-6);">
+            <div class="product-variants__label">
+              <span>{{ option.name }}</span>
+              {% if option.name == 'Size' %}
+                <button type="button" class="btn--ghost" style="font-size:var(--text-xxs);">Size guide</button>
+              {% endif %}
+            </div>
+            <div class="product-variants__options">
+              {% for value in option.values %}
+                <button
+                  type="button"
+                  class="product-variants__option {% if option.selected_value == value %}is-selected{% endif %}"
+                  data-option="{{ option.name }}"
+                  data-value="{{ value }}"
+                >
+                  {{ value }}
+                </button>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      {% endunless %}
+
+      <!-- Quantity -->
+      <div class="product-quantity" style="margin-bottom:var(--sp-6);">
+        <button type="button" class="product-quantity__btn js-qty-minus" aria-label="Decrease quantity">
+          <svg width="12" height="2" viewBox="0 0 12 2" fill="none">
+            <line x1="0" y1="1" x2="12" y2="1" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <input
+          class="product-quantity__input"
+          type="number"
+          name="quantity"
+          value="1"
+          min="1"
+          aria-label="Quantity"
+        >
+        <button type="button" class="product-quantity__btn js-qty-plus" aria-label="Increase quantity">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <line x1="6" y1="0" x2="6" y2="12" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="0" y1="6" x2="12" y2="6" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Add to cart -->
+      <button
+        type="submit"
+        name="add"
+        class="product-atc {% unless current_variant.available %}product-atc--soldout{% endunless %}"
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        {% if current_variant.available %}
+          Add to ritual
+        {% else %}
+          Sold out
+        {% endif %}
+      </button>
+
+      <!-- Buy now -->
+      {% if section.settings.show_dynamic_checkout %}
+        {{ form | payment_button }}
+      {% endif %}
+
+    {% endform %}
+
+    <!-- Trust signals -->
+    <div class="product-trust">
+      <div class="product-trust__item">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M9 2L10.8 6.5L16 7.2L12.2 10.9L13.2 16L9 13.5L4.8 16L5.8 10.9L2 7.2L7.2 6.5Z"/>
+        </svg>
+        <span class="product-trust__label">Clean formula</span>
+      </div>
+      <div class="product-trust__item">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="9" cy="9" r="7"/>
+          <path d="M6 9l2 2 4-4"/>
+        </svg>
+        <span class="product-trust__label">Cruelty free</span>
+      </div>
+      <div class="product-trust__item">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M9 2 C9 2 3 5 3 10 C3 14 5.5 16 9 16 C12.5 16 15 14 15 10 C15 5 9 2 9 2Z"/>
+        </svg>
+        <span class="product-trust__label">Vegan</span>
+      </div>
+    </div>
+
+    <!-- Accordion details -->
+    <div class="product-accordion">
+
+      {% if product.description contains '<!-- more -->' %}
+        <div class="product-accordion__item">
+          <button class="product-accordion__trigger" aria-expanded="false">
+            <span>The formula</span>
+            <span class="product-accordion__icon" aria-hidden="true"></span>
+          </button>
+          <div class="product-accordion__content">
+            <div class="product-accordion__body">
+              {{ product.description | split: '<!-- more -->' | last }}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+      {% if product.metafields.custom.ingredients %}
+        <div class="product-accordion__item">
+          <button class="product-accordion__trigger" aria-expanded="false">
+            <span>Ingredients</span>
+            <span class="product-accordion__icon" aria-hidden="true"></span>
+          </button>
+          <div class="product-accordion__content">
+            <div class="product-accordion__body">{{ product.metafields.custom.ingredients }}</div>
+          </div>
+        </div>
+      {% endif %}
+
+      {% if product.metafields.custom.how_to_use %}
+        <div class="product-accordion__item">
+          <button class="product-accordion__trigger" aria-expanded="false">
+            <span>How to use</span>
+            <span class="product-accordion__icon" aria-hidden="true"></span>
+          </button>
+          <div class="product-accordion__content">
+            <div class="product-accordion__body">{{ product.metafields.custom.how_to_use }}</div>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="product-accordion__item">
+        <button class="product-accordion__trigger" aria-expanded="false">
+          <span>Shipping & returns</span>
+          <span class="product-accordion__icon" aria-hidden="true"></span>
+        </button>
+        <div class="product-accordion__content">
+          <div class="product-accordion__body">
+            {{ section.settings.shipping_text }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Variant data for JS -->
+<script type="application/json" id="product-variants-json">
+  {{ product.variants | json }}
+</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout button",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_text",
+      "label": "Shipping & returns text",
+      "default": "Complimentary standard shipping on all orders over $120. Returns accepted within 14 days of receipt on unopened items. We package with intention — every order arrives in minimal, recyclable packaging."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product"
+    }
+  ]
+}
+{% endschema %}

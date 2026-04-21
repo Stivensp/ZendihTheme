@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "page-main": {
+      "type": "page-main",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": ["page-main", "footer"]
+}

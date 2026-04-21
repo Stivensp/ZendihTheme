@@ -1,0 +1,192 @@
+{% assign featured_product = all_products[section.settings.product] %}
+
+<section class="signature" aria-label="{{ section.settings.title }}">
+
+  <!-- Media -->
+  <div class="signature__media" data-parallax="0.08">
+    {% if section.settings.image %}
+      <img
+        src="{{ section.settings.image | image_url: width: 1400 }}"
+        srcset="
+          {{ section.settings.image | image_url: width: 700 }} 700w,
+          {{ section.settings.image | image_url: width: 1000 }} 1000w,
+          {{ section.settings.image | image_url: width: 1400 }} 1400w
+        "
+        sizes="(max-width: 1024px) 100vw, 50vw"
+        alt="{{ section.settings.image_alt | escape | default: section.settings.title }}"
+        width="1400"
+        height="1800"
+        loading="lazy"
+      >
+    {% elsif featured_product != blank and featured_product.featured_image %}
+      <img
+        src="{{ featured_product.featured_image | image_url: width: 1400 }}"
+        alt="{{ featured_product.featured_image.alt | escape | default: featured_product.title }}"
+        width="1400"
+        height="1800"
+        loading="lazy"
+      >
+    {% else %}
+      <div style="width:100%;height:100%;background:linear-gradient(160deg,var(--clr-cream-mid) 0%,var(--clr-cream-dark) 100%);"></div>
+    {% endif %}
+  </div>
+
+  <!-- Content -->
+  <div class="signature__content">
+    <div data-reveal>
+      {% if section.settings.label != blank %}
+        <p class="signature__label">{{ section.settings.label }}</p>
+      {% endif %}
+
+      <h2 class="signature__title">{{ section.settings.title }}</h2>
+
+      {% if section.settings.descriptor != blank %}
+        <p class="signature__descriptor">{{ section.settings.descriptor }}</p>
+      {% endif %}
+
+      {% if section.settings.body != blank %}
+        <p class="signature__body">{{ section.settings.body }}</p>
+      {% endif %}
+
+      <!-- Stats -->
+      {% if section.settings.stat1_num != blank or section.settings.stat2_num != blank %}
+        <div class="signature__detail">
+          {% if section.settings.stat1_num != blank %}
+            <div class="signature__detail-item">
+              <span class="signature__detail-num">{{ section.settings.stat1_num }}</span>
+              <span class="signature__detail-desc">{{ section.settings.stat1_label }}</span>
+            </div>
+          {% endif %}
+          {% if section.settings.stat2_num != blank %}
+            <div class="signature__detail-item">
+              <span class="signature__detail-num">{{ section.settings.stat2_num }}</span>
+              <span class="signature__detail-desc">{{ section.settings.stat2_label }}</span>
+            </div>
+          {% endif %}
+          {% if section.settings.stat3_num != blank %}
+            <div class="signature__detail-item">
+              <span class="signature__detail-num">{{ section.settings.stat3_num }}</span>
+              <span class="signature__detail-desc">{{ section.settings.stat3_label }}</span>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if featured_product != blank %}
+        <a href="{{ featured_product.url }}" class="btn btn--primary btn--lg">
+          {{ section.settings.cta_label | default: 'Discover' }}
+          <span style="margin-left:var(--sp-2)">— {{ featured_product.price | money }}</span>
+        </a>
+      {% elsif section.settings.cta_url != blank %}
+        <a href="{{ section.settings.cta_url }}" class="btn btn--primary btn--lg">
+          {{ section.settings.cta_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Signature Product",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured product (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Signature Formula"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The Luminal Serum"
+    },
+    {
+      "type": "text",
+      "id": "descriptor",
+      "label": "Descriptor (italic subheading)",
+      "default": "Restructures luminosity at a cellular level."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body copy",
+      "default": "A single drop. A complete transformation. Formulated at the intersection of botanical precision and clinical efficacy — this is not your routine serum. This is Zendih's most studied formula to date."
+    },
+    {
+      "type": "header",
+      "content": "Statistics"
+    },
+    {
+      "type": "text",
+      "id": "stat1_num",
+      "label": "Stat 1 — Number",
+      "default": "97%"
+    },
+    {
+      "type": "text",
+      "id": "stat1_label",
+      "label": "Stat 1 — Label",
+      "default": "reported improved texture"
+    },
+    {
+      "type": "text",
+      "id": "stat2_num",
+      "label": "Stat 2 — Number",
+      "default": "28"
+    },
+    {
+      "type": "text",
+      "id": "stat2_label",
+      "label": "Stat 2 — Label",
+      "default": "active botanicals"
+    },
+    {
+      "type": "text",
+      "id": "stat3_num",
+      "label": "Stat 3 — Number",
+      "default": "8"
+    },
+    {
+      "type": "text",
+      "id": "stat3_label",
+      "label": "Stat 3 — Label",
+      "default": "weeks to full efficacy"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Add to your ritual"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL (if no product selected)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Signature Product"
+    }
+  ]
+}
+{% endschema %}

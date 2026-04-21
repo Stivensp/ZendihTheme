@@ -1,0 +1,180 @@
+{
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "show_bar": true,
+        "text": "Complimentary shipping on orders over $120 — discover your ritual."
+      }
+    },
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "label": "New Collection",
+        "headline": "Ritual above routine.",
+        "subline": "Precision formulas for those who understand that care is not a habit — it is a practice.",
+        "cta_label": "Explore the Collection",
+        "cta_url": "/collections/all"
+      }
+    },
+    "marquee": {
+      "type": "marquee-strip",
+      "settings": {
+        "show": true,
+        "text_1": "Clean formulation",
+        "text_2": "Cruelty free",
+        "text_3": "Botanical actives",
+        "text_4": "Clinically studied"
+      }
+    },
+    "philosophy": {
+      "type": "philosophy",
+      "blocks": {
+        "block-1": {
+          "type": "philosophy_item",
+          "settings": {
+            "label": "The formula",
+            "number": "01",
+            "title": "Science distilled to its essence",
+            "text": "We believe in less, done better. Every formula in the Zendih collection is the result of obsessive refinement — stripping away what is excessive to reveal what is essential. Not wellness. Not self-care. Ritual.",
+            "cta_label": "Our philosophy"
+          }
+        },
+        "block-2": {
+          "type": "philosophy_item",
+          "settings": {
+            "label": "The ingredients",
+            "number": "02",
+            "title": "Sourced with intention",
+            "text": "Each ingredient earns its place. We source botanical actives from ecosystems undisturbed for centuries — then pair them with clinical compounds selected for precision, not trend.",
+            "cta_label": "Ingredient glossary"
+          }
+        }
+      },
+      "block_order": ["block-1", "block-2"]
+    },
+    "featured-products": {
+      "type": "featured-collection",
+      "settings": {
+        "label": "The Collection",
+        "title": "Precision formulas",
+        "header_centered": true,
+        "products_count": 6,
+        "background": "white",
+        "show_view_all": true,
+        "view_all_label": "View the full collection"
+      }
+    },
+    "brand-numbers": {
+      "type": "brand-numbers",
+      "blocks": {
+        "stat-1": {
+          "type": "number",
+          "settings": { "value": "97%", "label": "Efficacy reported" }
+        },
+        "stat-2": {
+          "type": "number",
+          "settings": { "value": "0", "label": "Synthetic fillers" }
+        },
+        "stat-3": {
+          "type": "number",
+          "settings": { "value": "28", "label": "Active botanicals" }
+        },
+        "stat-4": {
+          "type": "number",
+          "settings": { "value": "3", "label": "Years of formulation" }
+        }
+      },
+      "block_order": ["stat-1", "stat-2", "stat-3", "stat-4"]
+    },
+    "signature": {
+      "type": "signature-product",
+      "settings": {
+        "label": "Signature Formula",
+        "title": "The Luminal Serum",
+        "descriptor": "Restructures luminosity at a cellular level.",
+        "body": "A single drop. A complete transformation. Formulated at the intersection of botanical precision and clinical efficacy — this is not your routine serum. This is Zendih's most studied formula to date.",
+        "stat1_num": "97%",
+        "stat1_label": "reported improved texture",
+        "stat2_num": "28",
+        "stat2_label": "active botanicals",
+        "stat3_num": "8",
+        "stat3_label": "weeks to full efficacy",
+        "cta_label": "Add to your ritual"
+      }
+    },
+    "manifesto": {
+      "type": "manifesto-strip",
+      "settings": {
+        "text": "Beauty is not a performance. It is a practice — refined over time, worn without explanation, and never mistaken for less than what it is."
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t-1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I have tried everything. Zendih is what I stop looking for.",
+            "author_name": "C. Reyes",
+            "author_descriptor": "Architect, Mexico City"
+          }
+        },
+        "t-2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "It changed not just my skin, but how I think about what I put on it. The difference between something that costs the same and something worth the price.",
+            "author_name": "M. Voss",
+            "author_descriptor": "Creative Director, Berlin"
+          }
+        },
+        "t-3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Minimal ingredients, maximum result. The first product I have repurchased without hesitation — and I am not easy to impress.",
+            "author_name": "S. Laurent",
+            "author_descriptor": "Dermatologist, Paris"
+          }
+        }
+      },
+      "block_order": ["t-1", "t-2", "t-3"],
+      "settings": {
+        "label": "What they say",
+        "title": "On record"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "label": "Stay close",
+        "title": "The Zendih letter",
+        "description": "Formulation updates, ritual guides, and early access — for those who care about the details.",
+        "placeholder": "Your email address",
+        "button_label": "Subscribe",
+        "privacy_note": "No spam, ever. Unsubscribe with one click."
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "tagline": "Precision formulas for those who understand that care is not a habit — it is a practice. Founded on obsessive refinement.",
+        "col1_title": "Collections",
+        "col2_title": "Information",
+        "col3_title": "Follow"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "hero",
+    "marquee",
+    "philosophy",
+    "featured-products",
+    "brand-numbers",
+    "signature",
+    "manifesto",
+    "testimonials",
+    "newsletter",
+    "footer"
+  ]
+}

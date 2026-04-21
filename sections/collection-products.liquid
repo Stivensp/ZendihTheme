@@ -1,0 +1,66 @@
+<!-- Collection header -->
+<div class="collection-header section--sm">
+  <div class="container container--wide">
+    <div class="collection-header__inner">
+      <div>
+        <p class="collection-header__count">{{ collection.products_count }} products</p>
+        <h1 class="collection-header__title">{{ collection.title }}</h1>
+      </div>
+      {% if collection.description != blank %}
+        <p class="section__body" style="max-width:400px;margin:0;">{{ collection.description }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Filter pills -->
+{% if section.settings.show_filters %}
+<div class="collection-filters">
+  <div class="container container--wide" style="display:flex;gap:var(--sp-8);overflow-x:auto;">
+    <button class="collection-filter-btn is-active">All</button>
+    {% for tag in collection.all_tags %}
+      <button class="collection-filter-btn">{{ tag }}</button>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- Products -->
+<div class="collection-products">
+  <div class="container container--wide">
+    <div class="collection-grid">
+      {% paginate collection.products by section.settings.products_per_page %}
+        {% for product in collection.products %}
+          {% assign delay = forloop.index0 | modulo: 3 %}
+          <div data-reveal data-reveal-delay="{{ delay | plus: 1 }}">
+            {% render 'product-card', product: product %}
+          </div>
+        {% endfor %}
+      {% endpaginate %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection Products",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 9,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filter pills",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

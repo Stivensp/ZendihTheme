@@ -1,0 +1,25 @@
+<div class="manifesto-strip">
+  <p class="manifesto-strip__text" data-reveal="fade">
+    {{ section.settings.text }}
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "Manifesto Strip",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Manifesto text",
+      "default": "Beauty is not a performance. It is a <em>practice</em> — refined over time, worn without explanation, and never mistaken for less than what it is."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Manifesto Strip"
+    }
+  ]
+}
+{% endschema %}

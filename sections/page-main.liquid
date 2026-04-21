@@ -1,0 +1,16 @@
+<div style="padding-top:calc(68px + var(--section-sm));padding-bottom:var(--section-lg);">
+  <div class="container container--text">
+    <h1 class="section__title" style="margin-bottom:var(--sp-10);" data-reveal>{{ page.title }}</h1>
+    <div class="t-body text-muted" data-reveal data-reveal-delay="2">
+      {{ page.content }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

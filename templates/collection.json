@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "collection-products": {
+      "type": "collection-products",
+      "settings": {
+        "products_per_page": 12,
+        "show_filters": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "label": "Stay close",
+        "title": "The Zendih letter",
+        "description": "Formulation updates, ritual guides, and early access."
+      }
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": ["collection-products", "newsletter", "footer"]
+}

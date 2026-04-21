@@ -1,0 +1,56 @@
+{% if section.settings.show %}
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-strip__inner">
+    {% for i in (1..8) %}
+      <span class="marquee-strip__item">{{ section.settings.text_1 }}</span>
+      <span class="marquee-strip__item">{{ section.settings.text_2 }}</span>
+      <span class="marquee-strip__item">{{ section.settings.text_3 }}</span>
+      <span class="marquee-strip__item">{{ section.settings.text_4 }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Marquee Strip",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show",
+      "label": "Show marquee",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Item 1",
+      "default": "Clean formulation"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Item 2",
+      "default": "Cruelty free"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Item 3",
+      "default": "Botanical actives"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Item 4",
+      "default": "Clinically studied"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee Strip"
+    }
+  ]
+}
+{% endschema %}

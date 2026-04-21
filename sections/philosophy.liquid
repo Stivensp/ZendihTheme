@@ -1,0 +1,153 @@
+{% assign blocks = section.blocks %}
+
+<section class="philosophy section--cream">
+  {% for block in blocks %}
+    {% assign is_right = forloop.index | modulo: 2 %}
+
+    <div class="philosophy__inner" {{ block.shopify_attributes }}>
+      <!-- Image -->
+      <div class="philosophy__image {% if is_right != 0 %}is-right{% endif %}" data-parallax="0.1">
+        {% if block.settings.image %}
+          <img
+            src="{{ block.settings.image | image_url: width: 1200 }}"
+            srcset="
+              {{ block.settings.image | image_url: width: 600 }} 600w,
+              {{ block.settings.image | image_url: width: 900 }} 900w,
+              {{ block.settings.image | image_url: width: 1200 }} 1200w
+            "
+            sizes="50vw"
+            alt="{{ block.settings.image_alt | escape | default: block.settings.title }}"
+            width="1200"
+            height="1600"
+            loading="lazy"
+          >
+        {% else %}
+          <div style="width:100%;height:100%;background:var(--clr-cream-dark);"></div>
+        {% endif %}
+      </div>
+
+      <!-- Content -->
+      <div class="philosophy__content {% if is_right != 0 %}{% else %}is-right{% endif %}">
+        <div data-reveal>
+          {% if block.settings.number != blank %}
+            <div class="philosophy__number">{{ block.settings.number }}</div>
+          {% endif %}
+
+          {% if block.settings.label != blank %}
+            <span class="t-label text-muted" style="display:block;margin-bottom:var(--sp-4);">{{ block.settings.label }}</span>
+          {% endif %}
+
+          <h2 class="philosophy__title">{{ block.settings.title }}</h2>
+          <p class="philosophy__text">{{ block.settings.text }}</p>
+
+          {% if block.settings.cta_label != blank %}
+            <a href="{{ block.settings.cta_url }}" class="btn btn--ghost">{{ block.settings.cta_label }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+    <!-- Fallback content -->
+    <div class="philosophy__inner">
+      <div class="philosophy__image">
+        <div style="width:100%;height:100%;background:var(--clr-cream-dark);display:flex;align-items:center;justify-content:center;">
+          <span style="font-family:var(--font-display);font-size:var(--text-2xl);color:var(--clr-muted);font-style:italic;">Your image here</span>
+        </div>
+      </div>
+      <div class="philosophy__content">
+        <div class="philosophy__number">01</div>
+        <h2 class="philosophy__title">The philosophy behind Zendih</h2>
+        <p class="philosophy__text">We believe in less, done better. Every formula in the Zendih collection is the result of obsessive refinement — stripping away what is excessive to reveal what is essential. Not wellness. Not self-care. Ritual.</p>
+        <a href="/collections/all" class="btn btn--ghost">Discover our approach</a>
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "Philosophy",
+  "tag": "div",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "philosophy_item",
+      "name": "Philosophy Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label (eyebrow text)",
+          "default": "Our approach"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number decoration",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Precision above all else"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Body text",
+          "default": "We believe in less, done better. Every formula in the Zendih collection is the result of obsessive refinement — stripping away what is excessive to reveal what is essential."
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Philosophy",
+      "blocks": [
+        {
+          "type": "philosophy_item",
+          "settings": {
+            "label": "The formula",
+            "number": "01",
+            "title": "Science distilled to its essence",
+            "text": "We believe in less, done better. Every formula in the Zendih collection is the result of obsessive refinement — stripping away what is excessive to reveal what is essential. Not wellness. Not self-care. Ritual.",
+            "cta_label": "Discover our approach"
+          }
+        },
+        {
+          "type": "philosophy_item",
+          "settings": {
+            "label": "The ingredients",
+            "number": "02",
+            "title": "Sourced with intention",
+            "text": "Each ingredient earns its place. We source botanical actives from ecosystems that have been undisturbed for centuries — then pair them with clinical compounds selected for precision, not trend.",
+            "cta_label": "Learn more"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

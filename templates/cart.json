@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "cart-main": {
+      "type": "cart-main",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": ["cart-main", "footer"]
+}

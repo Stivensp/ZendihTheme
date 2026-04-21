@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "product-main": {
+      "type": "product-main",
+      "settings": {
+        "show_dynamic_checkout": false,
+        "shipping_text": "Complimentary standard shipping on all orders over $120. Returns accepted within 14 days of receipt on unopened items. We package with intention — every order arrives in minimal, recyclable packaging."
+      }
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": ["product-main", "footer"]
+}

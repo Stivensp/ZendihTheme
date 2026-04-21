@@ -1,0 +1,106 @@
+<div style="padding-top:calc(68px + var(--section-sm));padding-bottom:var(--section-lg);">
+  <div class="container container--mid">
+
+    {% if cart.item_count == 0 %}
+      <div class="cart-empty" style="padding:var(--section-lg) 0;text-align:center;">
+        <h1 class="section__title">Your cart is empty</h1>
+        <p class="section__body" style="margin-inline:auto;text-align:center;margin-top:var(--sp-6);">
+          Discover our collection and begin your ritual.
+        </p>
+        <a href="/collections/all" class="btn btn--primary btn--lg" style="margin-top:var(--sp-10);">Explore the collection</a>
+      </div>
+    {% else %}
+      <h1 class="section__title" style="margin-bottom:var(--sp-12);" data-reveal>Your selection</h1>
+
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:var(--sp-16);align-items:start;">
+
+        <!-- Line items -->
+        <div>
+          {% form 'cart', cart %}
+            {% for item in cart.items %}
+              <div class="cart-item" data-reveal data-reveal-delay="{{ forloop.index }}">
+                <div class="cart-item__img">
+                  <a href="{{ item.url }}">
+                    <img
+                      src="{{ item.image | image_url: width: 300 }}"
+                      alt="{{ item.title | escape }}"
+                      width="80"
+                      height="107"
+                      loading="lazy"
+                    >
+                  </a>
+                </div>
+                <div class="cart-item__details">
+                  <div>
+                    <a class="cart-item__name" href="{{ item.url }}">{{ item.product.title }}</a>
+                    {% unless item.variant.title == 'Default Title' %}
+                      <p class="cart-item__variant">{{ item.variant.title }}</p>
+                    {% endunless %}
+                    <div class="product-quantity" style="margin-top:var(--sp-4);">
+                      <button type="button" class="product-quantity__btn js-qty-minus" aria-label="Decrease">
+                        <svg width="10" height="2" viewBox="0 0 10 2"><line x1="0" y1="1" x2="10" y2="1" stroke="currentColor" stroke-width="1.5"/></svg>
+                      </button>
+                      <input
+                        class="product-quantity__input"
+                        type="number"
+                        name="updates[]"
+                        value="{{ item.quantity }}"
+                        min="0"
+                        id="quantity_{{ forloop.index }}"
+                        aria-label="Quantity for {{ item.title }}"
+                      >
+                      <button type="button" class="product-quantity__btn js-qty-plus" aria-label="Increase">
+                        <svg width="10" height="10" viewBox="0 0 10 10">
+                          <line x1="5" y1="0" x2="5" y2="10" stroke="currentColor" stroke-width="1.5"/>
+                          <line x1="0" y1="5" x2="10" y2="5" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="cart-item__footer">
+                    <span class="cart-item__price">{{ item.line_price | money }}</span>
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0" class="cart-item__remove">Remove</a>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+            <button type="submit" name="update" class="btn btn--outline" style="margin-top:var(--sp-8);">Update cart</button>
+          {% endform %}
+        </div>
+
+        <!-- Summary -->
+        <div style="background:var(--clr-cream);padding:var(--sp-10);" data-reveal>
+          <h2 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:500;letter-spacing:-0.01em;margin-bottom:var(--sp-8);">Order summary</h2>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4);">
+            <span style="font-size:var(--text-sm);font-weight:300;color:var(--clr-muted);">Subtotal ({{ cart.item_count }} items)</span>
+            <span style="font-size:var(--text-base);font-weight:400;">{{ cart.total_price | money }}</span>
+          </div>
+
+          <p style="font-size:var(--text-xs);color:var(--clr-muted);margin-bottom:var(--sp-8);letter-spacing:0.04em;line-height:1.6;">
+            Taxes and shipping calculated at checkout
+          </p>
+
+          <a href="/checkout" class="btn btn--primary btn--full btn--lg" style="margin-bottom:var(--sp-4);">Proceed to checkout</a>
+          <a href="/collections/all" class="btn--ghost" style="display:block;text-align:center;font-size:var(--text-xxs);letter-spacing:0.16em;text-transform:uppercase;color:var(--clr-muted);">Continue shopping</a>
+
+          <div style="margin-top:var(--sp-8);padding-top:var(--sp-8);border-top:1px solid var(--clr-border);">
+            <p style="font-size:var(--text-xxs);color:var(--clr-muted-light);letter-spacing:0.08em;line-height:1.7;">
+              Free standard shipping on orders over $120. Secure checkout. Returns within 14 days.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

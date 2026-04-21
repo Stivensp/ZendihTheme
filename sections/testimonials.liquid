@@ -1,0 +1,130 @@
+<section class="section section--cream testimonials">
+  <div class="container container--wide">
+
+    <div class="section__header text-center" data-reveal>
+      {% if section.settings.label != blank %}
+        <span class="section__label" style="justify-content:center;display:block;">{{ section.settings.label }}</span>
+      {% endif %}
+      <h2 class="section__title">{{ section.settings.title }}</h2>
+    </div>
+
+    <div class="testimonials__grid">
+      {% for block in section.blocks %}
+        <div class="testimonial-card" data-reveal data-reveal-delay="{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <blockquote class="testimonial-card__quote">"{{ block.settings.quote }}"</blockquote>
+          <div class="testimonial-card__divider"></div>
+          <div class="testimonial-card__author">
+            <strong>{{ block.settings.author_name }}</strong>
+            {{ block.settings.author_descriptor }}
+          </div>
+        </div>
+      {% else %}
+        <!-- Fallback -->
+        <div class="testimonial-card" data-reveal>
+          <blockquote class="testimonial-card__quote">"I have tried everything. Zendih is what I stop looking for."</blockquote>
+          <div class="testimonial-card__divider"></div>
+          <div class="testimonial-card__author">
+            <strong>C. Reyes</strong>
+            Architect, Mexico City
+          </div>
+        </div>
+        <div class="testimonial-card" data-reveal data-reveal-delay="2">
+          <blockquote class="testimonial-card__quote">"It changed not just my skin, but how I think about what I put on it. The difference between something that costs the same and something worth the price."</blockquote>
+          <div class="testimonial-card__divider"></div>
+          <div class="testimonial-card__author">
+            <strong>M. Voss</strong>
+            Creative Director, Berlin
+          </div>
+        </div>
+        <div class="testimonial-card" data-reveal data-reveal-delay="3">
+          <blockquote class="testimonial-card__quote">"Minimal ingredients, maximum result. The Luminal Serum is the first product I've repurchased without hesitation — and I am not easy to impress."</blockquote>
+          <div class="testimonial-card__divider"></div>
+          <div class="testimonial-card__author">
+            <strong>S. Laurent</strong>
+            Dermatologist, Paris
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "What they say"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "On record"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote (without quotation marks)",
+          "default": "I have tried everything. Zendih is what I stop looking for."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author name",
+          "default": "C. Reyes"
+        },
+        {
+          "type": "text",
+          "id": "author_descriptor",
+          "label": "Author descriptor",
+          "default": "Architect, Mexico City"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I have tried everything. Zendih is what I stop looking for.",
+            "author_name": "C. Reyes",
+            "author_descriptor": "Architect, Mexico City"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "It changed not just my skin, but how I think about what I put on it.",
+            "author_name": "M. Voss",
+            "author_descriptor": "Creative Director, Berlin"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Minimal ingredients, maximum result. The first product I have repurchased without hesitation.",
+            "author_name": "S. Laurent",
+            "author_descriptor": "Dermatologist, Paris"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

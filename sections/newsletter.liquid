@@ -1,0 +1,80 @@
+<section class="section newsletter">
+  <div class="container container--text text-center">
+    <div data-reveal>
+      {% if section.settings.label != blank %}
+        <span class="section__label" style="display:block;text-align:center;margin-bottom:var(--sp-4);">{{ section.settings.label }}</span>
+      {% endif %}
+      <h2 class="newsletter__title">{{ section.settings.title }}</h2>
+      <p class="newsletter__desc">{{ section.settings.description }}</p>
+
+      {% form 'customer', id: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="newsletter__form">
+          <input
+            class="newsletter__input"
+            type="email"
+            name="contact[email]"
+            placeholder="{{ section.settings.placeholder }}"
+            autocomplete="email"
+            required
+            aria-label="Email address"
+          >
+          <button type="submit" class="newsletter__submit">
+            {{ section.settings.button_label }}
+          </button>
+        </div>
+        <p class="newsletter__privacy">{{ section.settings.privacy_note }}</p>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Stay close"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The Zendih letter"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Formulation updates, ritual guides, and early access — for those who care about the details."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Input placeholder",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "privacy_note",
+      "label": "Privacy note",
+      "default": "No spam, ever. Unsubscribe with one click."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

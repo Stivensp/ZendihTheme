@@ -1,0 +1,54 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Tagged with {{ tags }}",
+      "page": "Page {{ page }}"
+    },
+    "search": {
+      "placeholder": "Search",
+      "submit": "Search",
+      "no_results": "No results for \"{{ terms }}\""
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for does not exist.",
+      "link": "Return home"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to ritual",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": {
+        "label": "Quantity",
+        "increase": "Increase quantity",
+        "decrease": "Decrease quantity"
+      }
+    },
+    "card": {
+      "view": "View"
+    }
+  },
+  "cart": {
+    "title": "Your selection",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "checkout": "Proceed to checkout",
+    "continue": "Continue shopping",
+    "remove": "Remove"
+  },
+  "newsletter": {
+    "email_placeholder": "Your email address",
+    "submit": "Subscribe",
+    "success": "Thank you — welcome to Zendih."
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "open_cart": "Open cart",
+    "cart_count": "{{ count }} items in cart"
+  }
+}
